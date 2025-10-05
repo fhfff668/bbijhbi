@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Новая запись — Мини‑блог{% endblock %}
+{% block content %}
+  <h1>Новая запись</h1>
+  <form method="post" class="form">
+    <label>Заголовок
+      <input type="text" name="title" required maxlength="140">
+    </label>
+    <label>Текст
+      <textarea name="body" rows="6" required></textarea>
+    </label>
+    <button type="submit">Опубликовать</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — Мини‑блог{% endblock %}
+{% block content %}
+  <h1>Регистрация</h1>
+  <form method="post" class="form">
+    <label>Имя пользователя
+      <input type="text" name="username" value="{{ username or '' }}" required minlength="3" maxlength="50">
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ email or '' }}" required>
+    </label>
+    <label>Пароль
+      <input type="password" name="password" required minlength="6">
+    </label>
+    <label>Повторите пароль
+      <input type="password" name="confirm" required minlength="6">
+    </label>
+    <button type="submit">Создать аккаунт</button>
+  </form>
+  <p>Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войдите</a>.</p>
+{% endblock %}
